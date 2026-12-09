@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI API Cost Calculator (2026) — GPT, Claude &amp; Gemini Token Pricing</title>
+<meta name="description" content="Free LLM API cost calculator. Enter input and output tokens and see the cost per request and per month for GPT-6.2, GPT-5.2, Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 and Gemini 4 Carbon / Neon / Hydrogen — based on official 2026 price lists, with cached input and batch discounts.">
+<link rel="canonical" href="https://mhsssshin.github.io/webtool/ai-api-cost.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<meta name="google-adsense-account" content="ca-pub-5359505259767029">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5359505259767029" crossorigin="anonymous"></script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI API Cost Calculator (2026) — GPT, Claude &amp; Gemini Token Pricing">
+<meta property="og:description" content="Work out what your LLM feature costs per request and per month, then compare every current model on the same workload.">
+<meta property="og:url" content="https://mhsssshin.github.io/webtool/ai-api-cost.html">
+<meta property="og:site_name" content="Dangdong Tools">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "AI API Cost Calculator",
+  "url": "https://mhsssshin.github.io/webtool/ai-api-cost.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Estimate OpenAI, Anthropic and Google Gemini API costs per request and per month from input and output token counts, using official 2026 price lists."
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./"><span class="logo-mark">댕</span>Dangdong Tools <span class="badge">2026</span></a>
+    <nav class="nav">
+      <a href="salary.html">Salary</a>
+      <a href="retirement.html">Severance</a>
+      <a href="us-stock.html">US stocks</a>
+      <a href="card.html">Card deduction</a>
+      <a href="ai-api-cost.html" class="active">AI API cost</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <p class="breadcrumb"><a href="./">Home</a> › AI API cost calculator</p>
+</div>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Calculator 05 · Developer</span>
+      <h2 style="font-size:clamp(24px,3.4vw,32px)">AI API Cost Calculator</h2>
+      <p>Token prices are quoted per million tokens, but your bill is per request. Put your token counts in and get the number that matters: dollars per request, per month, and per year.</p>
+    </div>
+
+    <div class="segmented" id="presets" role="group" aria-label="Workload presets">
+      <button type="button" data-in="2000" data-out="500" class="on">Chatbot</button>
+      <button type="button" data-in="8000" data-out="400">RAG answer</button>
+      <button type="button" data-in="30000" data-out="3000">Code agent</button>
+      <button type="button" data-in="1000" data-out="50">Batch classify</button>
+    </div>
+
+    <div class="calc-layout">
+      <div class="panel">
+        <h2>Your workload</h2>
+
+        <div class="field">
+          <label for="model">Provider &amp; model</label>
+          <div class="input-wrap">
+            <select id="model"></select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="inTok">Input tokens <span class="hint">per request</span></label>
+            <div class="input-wrap">
+              <input id="inTok" type="text" inputmode="numeric" data-comma value="2,000">
+              <span class="unit">tok</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="outTok">Output tokens <span class="hint">per request</span></label>
+            <div class="input-wrap">
+              <input id="outTok" type="text" inputmode="numeric" data-comma value="500">
+              <span class="unit">tok</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="reqs">Requests per month</label>
+            <div class="input-wrap">
+              <input id="reqs" type="text" inputmode="numeric" data-comma value="30,000">
+            </div>
+          </div>
+          <div class="field">
+            <label for="cacheShare">Cached input share <span class="hint">%</span></label>
+            <div class="input-wrap">
+              <input id="cacheShare" type="text" inputmode="numeric" value="0">
+              <span class="unit">%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field" style="display:flex;align-items:center;gap:10px">
+          <input id="batch" type="checkbox" style="width:18px;height:18px;accent-color:#1d4ed8">
+          <label for="batch" style="margin:0">Batch API pricing <span class="hint">(50% off, results within 24h)</span></label>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="currency">Display currency</label>
+            <div class="input-wrap">
+              <select id="currency">
+                <option value="USD" selected>USD ($)</option>
+                <option value="KRW">KRW (₩)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fx">USD → KRW rate <span class="hint">(editable)</span></label>
+            <div class="input-wrap">
+              <input id="fx" type="text" inputmode="numeric" data-comma value="1,450">
+              <span class="unit">₩</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="note">
+          <strong>How it is calculated</strong><br>
+          Input cost = input tokens ÷ 1M × input price. Cached tokens use the cached-input price. Output cost = output tokens ÷ 1M × output price. Batch pricing halves both. Prices are the official list prices below, in USD per million tokens.
+        </div>
+      </div>
+
+      <div>
+        <div class="result-panel">
+          <div class="label">Cost per request</div>
+          <div class="amount" id="resPer">$0.0000</div>
+          <div class="sub" id="resPerSub">—</div>
+
+          <hr>
+
+          <div class="detail-list">
+            <div class="detail-row"><span>Per month</span><span id="rowMonth">-</span></div>
+            <div class="detail-row"><span>Per year</span><span id="rowYear">-</span></div>
+            <div class="detail-row"><span>Per 1,000 requests</span><span id="rowK">-</span></div>
+            <div class="detail-row"><span>Blended price / 1M tokens</span><span id="rowBlend">-</span></div>
+          </div>
+
+          <hr>
+
+          <div class="detail-list">
+            <div class="detail-row"><span id="lblInput">Input</span><span id="rowInput">-</span></div>
+            <div class="detail-row"><span id="lblCached">Cached input</span><span id="rowCached">-</span></div>
+            <div class="detail-row"><span id="lblOutput">Output</span><span id="rowOutput">-</span></div>
+          </div>
+
+          <div class="chips">
+            <span class="chip" id="chipModel">—</span>
+            <span class="chip" id="chipBatch">Standard pricing</span>
+            <span class="chip" id="chipTokens">0 tokens / request</span>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:18px">
+          <h3 style="font-size:16px;margin-bottom:14px">Selected model's list price</h3>
+          <div class="detail-list">
+            <div class="detail-row"><span>Input</span><span id="pIn">-</span></div>
+            <div class="detail-row"><span>Cached input</span><span id="pCache">-</span></div>
+            <div class="detail-row"><span>Output</span><span id="pOut">-</span></div>
+            <div class="detail-row"><span>Cache discount</span><span id="pDisc">-</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Same workload, every model</h2>
+      <p id="compareCaption">Monthly cost for your token counts. Cheapest first.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th class="num">Input $/1M</th>
+            <th class="num">Output $/1M</th>
+            <th class="num">Per request</th>
+            <th class="num">Per month</th>
+            <th class="num">vs. cheapest</th>
+          </tr>
+        </thead>
+        <tbody id="compareBody"></tbody>
+      </table>
+    </div>
+    <p class="small">List prices as of December 2026. Batch pricing halves both columns. Long-context tiers, priority processing, tool-call fees and grounding charges are not included — see the notes below.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="article">
+      <h2 style="margin-top:0">How LLM API pricing actually works</h2>
+      <p class="lead">Every major provider sells tokens in two directions, and they are not priced the same. Output usually costs 4–8× more per token than input, which is why a longer answer hurts your bill more than a longer prompt.</p>
+
+      <h3>The three prices that appear on every invoice</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Line item</th><th>What it counts</th><th>How to control it</th></tr></thead>
+          <tbody>
+            <tr><td>Input tokens</td><td>System prompt + conversation history + user message + retrieved documents</td><td>Trim context, summarize history, retrieve fewer chunks</td></tr>
+            <tr><td>Cached input</td><td>The prefix you resend unchanged (usually 0.1× the input price)</td><td>Keep a stable system prompt at the front and reuse it</td></tr>
+            <tr><td>Output tokens</td><td>Everything the model generates, including reasoning tokens on thinking models</td><td>Cap <code>max_tokens</code>, ask for shorter formats, lower reasoning effort</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Why cached input changes the math</h3>
+      <p>
+        If you send the same 8,000-token instruction block on every call, you are paying for it every time. With prompt caching, repeated prefixes are billed at roughly a tenth of the input price (OpenAI and Anthropic publish 0.1×; some newer models give 0.05×).
+        In a RAG or agent workload, where the system prompt and tool definitions often dwarf the user's question, caching can cut the bill by more than half without changing a single word of output.
+      </p>
+      <p>
+        Set <strong>Cached input share</strong> above to the portion of your prompt that repeats. 0% means no caching, 80% means most of the prompt is a reused prefix. Caching also has a write cost on Anthropic (1.25× for 5-minute, 2× for 1-hour retention), which this calculator does not add — it only shows the read-side saving.
+      </p>
+
+      <h3>Batch pricing: 50% off for patience</h3>
+      <p>
+        OpenAI, Anthropic and Google all offer an asynchronous batch tier at half price with a turnaround measured in hours, not seconds. Classification, backfills, evaluation runs and content generation for a queue all fit. Interactive chat does not.
+        Tick <strong>Batch API pricing</strong> to see the difference — it is the single largest discount available to most teams.
+      </p>
+
+      <h3>Where the estimate goes wrong</h3>
+      <ul>
+        <li><strong>You forgot the system prompt.</strong> A 1,500-token instruction block makes a 200-token question cost 8.5× what you estimated.</li>
+        <li><strong>Reasoning tokens are output tokens.</strong> On thinking models, the model can generate thousands of internal tokens you never see, all billed at the output rate.</li>
+        <li><strong>Retries and agent loops multiply calls.</strong> One user question in an agent framework can be 5–30 API calls. Multiply by your loop count before you multiply by your user count.</li>
+        <li><strong>Long context has its own price.</strong> Several OpenAI models switch to a higher per-token rate above roughly 272K context; this calculator uses the standard tier.</li>
+        <li><strong>Tool and grounding fees are separate.</strong> Web search, code execution, image generation and Google Search grounding are billed per call or per 1,000 requests on top of tokens.</li>
+      </ul>
+
+      <div class="callout">
+        <p><strong>Rule of thumb —</strong> a chat message with a 2,000-token prompt and a 500-token answer costs roughly $0.009 on a frontier model and roughly $0.0005 on a small model. At 30,000 messages a month that is $270 versus $14. Route easy traffic to the small model and escalate only what needs it.</p>
+      </div>
+
+      <h3>Estimate tokens before you spend</h3>
+      <p>
+        For English text, one token is roughly four characters, so 1,000 words is about 1,300 tokens. That shortcut is unreliable for Korean, Japanese and code, where the character-to-token ratio is much worse.
+        Measure instead of guessing: run a sample of real requests through the provider's tokenizer (OpenAI's <code>tiktoken</code>, Anthropic's token counting endpoint, or Google's <code>countTokens</code>) and average the result. Sampling 50 real requests beats any rule of thumb.
+      </p>
+
+      <h2>Price table — official list prices, December 2026</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Provider</th><th>Model</th><th class="num">Input / 1M</th><th class="num">Cached input / 1M</th><th class="num">Output / 1M</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>OpenAI</td><td>GPT-6.2 Astra</td><td class="num">$8.00</td><td class="num">$0.40</td><td class="num">$40.00</td></tr>
+            <tr><td>OpenAI</td><td>GPT-6.2 Sol</td><td class="num">$2.00</td><td class="num">$0.10</td><td class="num">$10.00</td></tr>
+            <tr><td>OpenAI</td><td>GPT-6.1 Terra</td><td class="num">$1.00</td><td class="num">$0.05</td><td class="num">$5.00</td></tr>
+            <tr><td>OpenAI</td><td>GPT-6 Luna</td><td class="num">$0.10</td><td class="num">$0.01</td><td class="num">$0.50</td></tr>
+            <tr><td>OpenAI</td><td>GPT-5.2</td><td class="num">$1.75</td><td class="num">$0.175</td><td class="num">$14.00</td></tr>
+            <tr><td>OpenAI</td><td>GPT-5.4 mini</td><td class="num">$0.75</td><td class="num">$0.075</td><td class="num">$4.50</td></tr>
+            <tr><td>OpenAI</td><td>GPT-5.4 nano</td><td class="num">$0.20</td><td class="num">$0.02</td><td class="num">$1.25</td></tr>
+            <tr><td>Anthropic</td><td>Claude Fable 5.2</td><td class="num">$8.00</td><td class="num">$0.20</td><td class="num">$40.00</td></tr>
+            <tr><td>Anthropic</td><td>Claude Opus 5.5</td><td class="num">$4.00</td><td class="num">$0.20</td><td class="num">$20.00</td></tr>
+            <tr><td>Anthropic</td><td>Claude Sonnet 5.5</td><td class="num">$2.00</td><td class="num">$0.10</td><td class="num">$10.00</td></tr>
+            <tr><td>Anthropic</td><td>Claude Haiku 5.5</td><td class="num">$0.10</td><td class="num">$0.01</td><td class="num">$0.50</td></tr>
+            <tr><td>Anthropic</td><td>Claude Sonnet 4.6</td><td class="num">$3.00</td><td class="num">$0.30</td><td class="num">$15.00</td></tr>
+            <tr><td>Google</td><td>Gemini 4 Carbon</td><td class="num">$4.00</td><td class="num">$0.20</td><td class="num">$20.00</td></tr>
+            <tr><td>Google</td><td>Gemini 4 Neon</td><td class="num">$3.00</td><td class="num">$0.15</td><td class="num">$15.00</td></tr>
+            <tr><td>Google</td><td>Gemini 4 Hydrogen</td><td class="num">$1.50</td><td class="num">$0.075</td><td class="num">$7.50</td></tr>
+            <tr><td>Google</td><td>Gemini 3.8 Flash</td><td class="num">$0.75*</td><td class="num">$0.075*</td><td class="num">$3.75*</td></tr>
+            <tr><td>Google</td><td>Gemini 3.5 Flash-Lite</td><td class="num">$0.30</td><td class="num">$0.03</td><td class="num">$2.50</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">
+        * Gemini 3.8 Flash introductory pricing runs through December 31, 2026; it doubles to $1.50 / $7.50 from January 1, 2027.
+        Claude Haiku 5.5 uses the ≤100K-token tier; prompts above 100K cost $0.50 input / $2.50 output.
+        Prices change without much notice — check the provider's pricing page before you commit a budget.
+      </p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details class="faq-item">
+          <summary>Why is my bill higher than this calculator says?</summary>
+          <div class="faq-body"><p>The usual reasons, in order: the system prompt and conversation history were not counted, reasoning tokens were generated but not shown, retries and agent loops made more calls than users did, or a long-context tier kicked in. Compare one real request from your provider's usage logs against the calculator and the gap will usually point at one of these.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Are output tokens really more expensive than input tokens?</summary>
+          <div class="faq-body"><p>Yes — typically 4–8×. Generation is sequential and memory-bound, while prompt processing is parallel and cheap. That is also why a cached input token costs a tenth of a fresh one: the provider already did that work.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>What is cached input and how do I get the discount?</summary>
+          <div class="faq-body"><p>Providers can reuse the processed state of a prompt prefix you send repeatedly. Put the stable part (system prompt, tool definitions, long documents) first, keep it byte-identical, and mark it for caching. OpenAI caches automatically above a minimum length; Anthropic and Google need an explicit cache marker or cached content object.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Does the calculator include taxes or prepaid credit discounts?</summary>
+          <div class="faq-body"><p>No. Prices are the published list price in USD before tax, and volume or committed-spend discounts negotiated with a provider are not included. Prepaid credit purchases can effectively lower your rate; apply that discount yourself.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>How many tokens is a page of text?</summary>
+          <div class="faq-body"><p>A page of English prose (about 500 words) is roughly 650–700 tokens. A page of Korean text is usually more, because Korean characters are split into several byte-level tokens. Code sits somewhere in between depending on symbol density. Measure with a tokenizer for anything you will repeat a million times.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Should I use the cheapest model for everything?</summary>
+          <div class="faq-body"><p>No. The cheapest model per token is not the cheapest per solved task if it needs three attempts or a human to fix the output. A common pattern is a small model for routing, extraction and short answers, and a frontier model only for the requests that fail a confidence check.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Is my input data sent anywhere?</summary>
+          <div class="faq-body"><p>No. Everything is computed in your browser and never leaves the page. See the <a href="privacy.html">privacy policy</a>.</p></div>
+        </details>
+      </div>
+
+      <h2>Sources and method</h2>
+      <p class="small">
+        Prices taken from OpenAI's API pricing page, Anthropic's Claude pricing documentation and Google's Gemini Developer API pricing page, all read in December 2026. Token prices are USD per million tokens for standard (non-batch) processing. The calculator applies the standard tier, the published cached-input rate and an optional 50% batch discount; it does not model cache-write costs, long-context surcharges, priority tiers, tool-call fees, grounding fees, image or audio tokens, or taxes. Figures are estimates for planning, not a quote.
+      </p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="./"><span class="logo-mark">댕</span>Dangdong Tools</a>
+        <p>Small, free web calculators built and maintained by one person. Korean tax and payroll tools in Korean, developer cost tools in English.</p>
+      </div>
+      <nav class="footer-links">
+        <a href="salary.html">Salary</a>
+        <a href="retirement.html">Severance</a>
+        <a href="us-stock.html">US stocks</a>
+        <a href="card.html">Card deduction</a>
+        <a href="ai-api-cost.html">AI API cost</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>Dangdong Tools · maintained by MH · mhsssshin@gmail.com</p>
+      <p>Estimates only. Provider prices change; confirm on the official pricing page before you budget.</p>
+      <p>© 2026 Dangdong Tools. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/ai-cost.js"></script>
+</body>
+</html>

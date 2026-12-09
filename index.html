@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>댕동 계산기 — 2026 연봉 실수령액·미국주식 양도세·카드 공제 계산기</title>
-<meta name="description" content="2026년 최신 세율과 4대보험 요율을 반영한 무료 계산기 모음. 연봉 실수령액, 미국주식 양도소득세, 연말정산 카드 소득공제를 3초 안에 계산해 보세요.">
+<title>댕동 계산기 — 2026 연봉 실수령액·퇴직금·미국주식 양도세·카드 공제·AI API 비용</title>
+<meta name="description" content="2026년 최신 세율과 4대보험 요율을 반영한 무료 계산기 모음. 연봉 실수령액, 퇴직금·실업급여, 미국주식 양도소득세, 연말정산 카드 소득공제, AI API 토큰 비용을 3초 안에 계산해 보세요.">
 <link rel="canonical" href="https://mhsssshin.github.io/webtool/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
 <meta name="google-adsense-account" content="ca-pub-5359505259767029">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5359505259767029" crossorigin="anonymous"></script>
 <meta property="og:type" content="website">
-<meta property="og:title" content="댕동 계산기 — 2026 연봉 실수령액·미국주식 양도세·카드 공제">
-<meta property="og:description" content="2026년 최신 세율과 4대보험 요율을 반영한 무료 계산기 모음.">
+<meta property="og:title" content="댕동 계산기 — 2026 연봉·퇴직금·양도세·카드 공제·AI API 비용">
+<meta property="og:description" content="2026년 최신 세율과 4대보험 요율을 반영한 무료 계산기 5종.">
 <meta property="og:url" content="https://mhsssshin.github.io/webtool/">
 <meta property="og:site_name" content="댕동 계산기">
 </head>
@@ -23,8 +23,10 @@
     <a class="logo" href="./"><span class="logo-mark">댕</span>댕동 계산기 <span class="badge">2026</span></a>
     <nav class="nav">
       <a href="salary.html">연봉 실수령액</a>
+      <a href="retirement.html">퇴직금·실업급여</a>
       <a href="us-stock.html">미국주식 양도세</a>
       <a href="card.html">카드 공제</a>
+      <a href="ai-api-cost.html">AI API 비용</a>
       <a href="about.html">소개</a>
     </nav>
   </div>
@@ -35,8 +37,8 @@
     <span class="pill">● 2026년 세법·요율 반영 · 회원가입 없음</span>
     <h1>월급도 세금도,<br><span class="accent">3초면 계산 끝.</span></h1>
     <p class="lead">
-      연봉 실수령액부터 미국주식 양도소득세, 연말정산 카드 소득공제까지.
-      직장인과 투자자가 가장 자주 찾는 계산 세 가지를 2026년 기준 숫자로 정확하게 계산합니다.
+      연봉 실수령액부터 퇴직금·실업급여, 미국주식 양도소득세, 연말정산 카드 소득공제,
+      그리고 개발자를 위한 AI API 토큰 비용까지. 가장 자주 찾는 계산 다섯 가지를 2026년 기준 숫자로 정확하게 계산합니다.
     </p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="salary.html">연봉 실수령액 계산하기</a>
@@ -50,7 +52,7 @@
 <section class="section" id="tools">
   <div class="wrap">
     <div class="section-head">
-      <h2>계산기 3종</h2>
+      <h2>계산기 5종</h2>
       <p>입력값은 서버로 전송되지 않습니다. 모든 계산은 브라우저 안에서 끝납니다.</p>
     </div>
 
@@ -74,6 +76,20 @@
         <h3>2026 카드 공제 시뮬레이터</h3>
         <p>신용카드·체크카드·현금영수증·대중교통·전통시장 사용액으로 연말정산 소득공제액과 절세 효과를 미리 봅니다.</p>
         <span class="go">계산하기 →</span>
+      </a>
+
+      <a class="tool-card" href="retirement.html">
+        <span class="tool-icon">↗</span>
+        <h3>2026 퇴직금 · 실업급여 계산기</h3>
+        <p>입사일과 급여로 퇴직금과 퇴직소득세를 계산하고, 2026년 상한액 68,100원·하한액 66,048원을 반영한 구직급여까지 한 번에 확인합니다.</p>
+        <span class="go">계산하기 →</span>
+      </a>
+
+      <a class="tool-card" href="ai-api-cost.html">
+        <span class="tool-icon">◇</span>
+        <h3>AI API 토큰 · 비용 계산기</h3>
+        <p>GPT·Claude·Gemini 17개 모델의 공식 가격표로 요청당·월간 API 비용을 계산합니다. 캐시 입력과 배치 50% 할인 반영. (English)</p>
+        <span class="go">Calculate →</span>
       </a>
     </div>
   </div>
@@ -135,6 +151,16 @@
             <td>카드 소득공제 공제율</td>
             <td class="num">신용 15% · 체크/현금 30% · 대중교통/전통시장 40%</td>
             <td>조특법 제126조의2, 2026년 사용분 기준</td>
+          </tr>
+          <tr>
+            <td>실업급여 상한액·하한액</td>
+            <td class="num">68,100원 · 66,048원 (1일)</td>
+            <td>2026.1.1 이후 이직자, 최저임금 10,320원 기준</td>
+          </tr>
+          <tr>
+            <td>퇴직소득세 근속연수공제</td>
+            <td class="num">5년 이하 연 100만 원</td>
+            <td>소득세법 제48조, 환산급여 방식</td>
           </tr>
         </tbody>
       </table>
@@ -222,12 +248,14 @@
     <div class="footer-top">
       <div class="footer-brand">
         <a class="logo" href="./"><span class="logo-mark">댕</span>댕동 계산기</a>
-        <p>한국 직장인과 투자자를 위한 초소형 계산기 모음. 2026년 세법·보험료율 기준으로 직접 계산하고, 근거를 함께 적습니다.</p>
+        <p>한국 직장인·투자자·개발자를 위한 초소형 계산기 모음. 2026년 세법·보험료율·공식 가격표 기준으로 직접 계산하고, 근거를 함께 적습니다.</p>
       </div>
       <nav class="footer-links">
         <a href="salary.html">연봉 실수령액</a>
+        <a href="retirement.html">퇴직금·실업급여</a>
         <a href="us-stock.html">미국주식 양도세</a>
         <a href="card.html">카드 공제</a>
+        <a href="ai-api-cost.html">AI API 비용</a>
         <a href="about.html">소개</a>
         <a href="privacy.html">개인정보처리방침</a>
         <a href="contact.html">문의</a>
