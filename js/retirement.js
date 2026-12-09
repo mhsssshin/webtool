@@ -210,7 +210,7 @@
     document.getElementById('uFloor').textContent = D.won(Math.round(floor));
     document.getElementById('uMonthly').textContent = D.won(day * 30);
 
-    document.getElementById('uChipRate').textContent = '평균임금의 ' + (base > 0 ? (day / base * 100).toFixed(1) : '0') + '%';
+    document.getElementById('uChipRate').textContent = '지급률 ' + (base > 0 ? (day / base * 100).toFixed(1) : '0') + '%';
     document.getElementById('uChipCap').textContent = sixty >= cap ? '상한액 적용' : (sixty <= floor ? '하한액 보장' : '60% 그대로 적용');
 
     document.getElementById('uQuit').textContent = fmtDate(quit);
