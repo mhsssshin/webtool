@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>댕동 계산기 — 2026 연봉 실수령액·퇴직금·미국주식 양도세·카드 공제·AI API 비용</title>
-<meta name="description" content="2026년 최신 세율과 4대보험 요율을 반영한 무료 계산기 모음. 연봉 실수령액, 퇴직금·실업급여, 미국주식 양도소득세, 연말정산 카드 소득공제, AI API 토큰 비용을 3초 안에 계산해 보세요.">
+<title>댕동 계산기 — 2026 연봉 실수령액·퇴직금·프리랜서 환급·양도세·카드 공제</title>
+<meta name="description" content="2026년 최신 세율과 4대보험 요율을 반영한 무료 계산기 모음. 연봉 실수령액, 퇴직금·실업급여, 3.3% 프리랜서 원천징수 환급, 미국주식 양도소득세, 카드 소득공제, AI API 토큰 비용을 3초 안에 계산해 보세요.">
 <link rel="canonical" href="https://mhsssshin.github.io/webtool/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
 <meta name="google-adsense-account" content="ca-pub-5359505259767029">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5359505259767029" crossorigin="anonymous"></script>
 <meta property="og:type" content="website">
-<meta property="og:title" content="댕동 계산기 — 2026 연봉·퇴직금·양도세·카드 공제·AI API 비용">
-<meta property="og:description" content="2026년 최신 세율과 4대보험 요율을 반영한 무료 계산기 5종.">
+<meta property="og:title" content="댕동 계산기 — 2026 연봉·퇴직금·프리랜서 환급·양도세·카드 공제">
+<meta property="og:description" content="2026년 최신 세율과 4대보험 요율을 반영한 무료 계산기 6종.">
 <meta property="og:url" content="https://mhsssshin.github.io/webtool/">
 <meta property="og:site_name" content="댕동 계산기">
 </head>
@@ -27,6 +27,7 @@
       <a href="us-stock.html">미국주식 양도세</a>
       <a href="card.html">카드 공제</a>
       <a href="ai-api-cost.html">AI API 비용</a>
+      <a href="freelancer-tax.html">프리랜서 환급</a>
       <a href="about.html">소개</a>
     </nav>
   </div>
@@ -37,8 +38,8 @@
     <span class="pill">● 2026년 세법·요율 반영 · 회원가입 없음</span>
     <h1>월급도 세금도,<br><span class="accent">3초면 계산 끝.</span></h1>
     <p class="lead">
-      연봉 실수령액부터 퇴직금·실업급여, 미국주식 양도소득세, 연말정산 카드 소득공제,
-      그리고 개발자를 위한 AI API 토큰 비용까지. 가장 자주 찾는 계산 다섯 가지를 2026년 기준 숫자로 정확하게 계산합니다.
+      연봉 실수령액부터 퇴직금·실업급여, 3.3% 프리랜서 원천징수 환급, 미국주식 양도소득세,
+      연말정산 카드 소득공제, 개발자를 위한 AI API 토큰 비용까지. 가장 자주 찾는 계산 여섯 가지를 2026년 기준 숫자로 정확하게 계산합니다.
     </p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="salary.html">연봉 실수령액 계산하기</a>
@@ -52,7 +53,7 @@
 <section class="section" id="tools">
   <div class="wrap">
     <div class="section-head">
-      <h2>계산기 5종</h2>
+      <h2>계산기 6종</h2>
       <p>입력값은 서버로 전송되지 않습니다. 모든 계산은 브라우저 안에서 끝납니다.</p>
     </div>
 
@@ -82,6 +83,13 @@
         <span class="tool-icon">↗</span>
         <h3>2026 퇴직금 · 실업급여 계산기</h3>
         <p>입사일과 급여로 퇴직금과 퇴직소득세를 계산하고, 2026년 상한액 68,100원·하한액 66,048원을 반영한 구직급여까지 한 번에 확인합니다.</p>
+        <span class="go">계산하기 →</span>
+      </a>
+
+      <a class="tool-card" href="freelancer-tax.html">
+        <span class="tool-icon">％</span>
+        <h3>3.3% 프리랜서 환급 계산기</h3>
+        <p>3.3%로 떼인 사업소득, 5월에 얼마 돌려받을까요? 단순경비율·기본공제·표준세액공제를 반영하고 직장인 부업 합산 추가납부까지 계산합니다.</p>
         <span class="go">계산하기 →</span>
       </a>
 
@@ -162,6 +170,16 @@
             <td class="num">5년 이하 연 100만 원</td>
             <td>소득세법 제48조, 환산급여 방식</td>
           </tr>
+          <tr>
+            <td>인적용역 단순경비율 (프리랜서)</td>
+            <td class="num">업종별 13.5~77.6%</td>
+            <td>국세청 고시 제2026-14호, 수입 4천만 원 초과분은 초과율</td>
+          </tr>
+          <tr>
+            <td>표준세액공제</td>
+            <td class="num">근로자 13만 · 사업자 7만(성실 12만) 원</td>
+            <td>소득세법 제59조의4, 2026년 귀속분부터</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -231,6 +249,12 @@
           </div>
         </details>
         <details class="faq-item">
+          <summary>프리랜서 3.3%는 왜 돌려받거나 더 내나요?</summary>
+          <div class="faq-body">
+            <p>3.3%는 소득세 3%와 지방소득세 0.3%를 미리 뗀 것입니다. 다음 해 5월 종합소득세 신고에서 1년치 소득으로 세금을 다시 계산하고 차액을 정산합니다. 수입이 적거나 경비율이 높으면 환급, 수입이 크거나 직장 소득과 합산되면 추가납부가 됩니다. <a href="freelancer-tax.html">프리랜서 환급 계산기</a>에서 내 숫자로 확인해 보세요.</p>
+          </div>
+        </details>
+        <details class="faq-item">
           <summary>계산기 값이 틀렸다고 생각되면 어떻게 하나요?</summary>
           <div class="faq-body">
             <p><a href="contact.html">문의 페이지</a>로 알려주세요. 근거 법령과 함께 확인하고 반영하겠습니다. 계산 로직은 페이지마다 공개되어 있어 브라우저에서 직접 확인할 수도 있습니다.</p>
@@ -256,6 +280,7 @@
         <a href="us-stock.html">미국주식 양도세</a>
         <a href="card.html">카드 공제</a>
         <a href="ai-api-cost.html">AI API 비용</a>
+        <a href="freelancer-tax.html">프리랜서 환급</a>
         <a href="about.html">소개</a>
         <a href="privacy.html">개인정보처리방침</a>
         <a href="contact.html">문의</a>

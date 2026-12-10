@@ -337,6 +337,8 @@ a:hover { text-decoration: underline; }
   font-variant-numeric: tabular-nums;
 }
 .result-panel .amount small { font-size: 17px; font-weight: 700; margin-left: 3px; color: #c7d4ea; }
+.result-panel .amount.refund { color: #7ee2b8; }
+.result-panel .amount.due { color: #ffc46b; }
 .result-panel .sub { font-size: 13.5px; color: #a9b8d4; }
 .result-panel hr { border: 0; border-top: 1px solid rgba(255,255,255,.13); margin: 18px 0; }
 
@@ -374,6 +376,14 @@ a:hover { text-decoration: underline; }
   margin-top: 16px;
 }
 .note strong { color: var(--slate-700); }
+.note.warn { background: #fff7ed; border-color: #fed7aa; color: #9a3412; }
+.note.warn + .note.warn { margin-top: 10px; }
+.note.warn p { margin: 0 0 6px; }
+.note.warn p:last-child { margin-bottom: 0; }
+.note.warn strong { color: #7c2d12; }
+
+/* hidden 속성이 display 규칙에 덮이지 않도록 */
+.field[hidden], .field-row[hidden], .note[hidden], div[hidden] { display: none !important; }
 
 /* ---------- Content / article---------- */
 .article { max-width: 780px; }
