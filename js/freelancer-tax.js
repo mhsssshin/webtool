@@ -249,7 +249,7 @@
     var warn = document.getElementById('warnBox');
     var msgs = [];
     if (income >= BOOK_LIMIT) {
-      msgs.push('<strong>수입 ' + D.manwon(income) + ' — 간편장부 기준(7,500만 원)을 넘습니다.</strong> 이 규모부터는 장부를 갖추고 실제 경비를 증빙하는 쪽이 대개 유리합니다. 단순경비율 계산 결과는 참고값으로만 보세요.');
+      msgs.push('<strong>수입 ' + (income >= 100000000 ? (Math.round(income / 1000000) / 100) + '억 원' : D.manwon(income)) + ' — 간편장부 기준(7,500만 원)을 넘습니다.</strong> 이 규모부터는 장부를 갖추고 실제 경비를 증빙하는 쪽이 대개 유리합니다. 단순경비율 계산 결과는 참고값으로만 보세요.');
     } else if (income > PREV_YEAR_LIMIT) {
       msgs.push('직전 연도 수입이 3,600만 원을 넘었다면 올해는 단순경비율 대상이 아닐 수 있습니다. 그 경우 기준경비율(이 업종 ' + (ind.code === 'custom' ? '직접 확인' : ind.book + '%') + ')로 소득금액이 커져 추가납부가 될 수 있습니다.');
     }
