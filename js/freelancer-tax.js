@@ -242,8 +242,8 @@
     var effRate = income > 0 ? dueSum / income : 0;
     setText('chipIndustry', ind.code === 'custom' ? '직접 입력 업종' : ind.code);
     setText('chipEffRate', '실효세율 ' + (effRate * 100).toFixed(1) + '%');
-    var diffRate = income > 0 ? Math.abs(diff) / income : 0;
-    setText('chipDiff', (diff >= 0 ? '환급률 ' : '추납률 ') + (diffRate * 100).toFixed(1) + '%');
+    var diffRate = withheld > 0 ? Math.abs(diff) / withheld : 0;
+    setText('chipDiff', (diff >= 0 ? '기납부 대비 환급 ' : '기납부 대비 추납 ') + (diffRate * 100).toFixed(0) + '%');
 
     /* 경고 · 안내 */
     var warn = document.getElementById('warnBox');
