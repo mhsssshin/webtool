@@ -223,6 +223,8 @@
     var marriage = !!i.marriage;
 
     var familyCount = 1 + spouse + children + otherDependents;
+    seniors = Math.min(seniors, familyCount);
+    disabled = Math.min(disabled, familyCount);
 
     // 1) 근로소득공제
     var eid = earnedIncomeDeduction(gross);
