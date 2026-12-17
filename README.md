@@ -8,7 +8,8 @@
 
 | 파일 | 설명 |
 | --- | --- |
-| `index.html` | 랜딩. 계산기 6종 소개, 2026년 요율 요약, FAQ |
+| `index.html` | 랜딩. 계산기 7종 소개, 2026년 요율 요약, FAQ |
+| `year-end-tax.html` | 2026년 귀속 연말정산 환급 계산기 (근로소득공제·인적공제·4대보험·카드·청약·월세·연금저축·기납부세액) |
 | `salary.html` | 2026 연봉 실수령액 계산기 (4대보험 + 근로소득세 + 지방소득세) |
 | `us-stock.html` | 미국주식 양도소득세 계산기 (기본공제 250만 원, 22%) |
 | `card.html` | 2026 연말정산 카드 소득공제 시뮬레이터 |
@@ -18,7 +19,7 @@
 | `robots.txt`, `sitemap.xml` | 검색엔진·애드센스 크롤러용 |
 | `css/style.css` | 공통 스타일 (화이트/슬레이트 + 블루/그린, 반응형) |
 | `js/common.js` | 숫자 포맷·콤마 입력 유틸 |
-| `js/salary.js`, `js/usstock.js`, `js/card.js`, `js/retirement.js`, `js/freelancer-tax.js` | 계산 로직 |
+| `js/salary.js`, `js/usstock.js`, `js/card.js`, `js/retirement.js`, `js/freelancer-tax.js`, `js/year-end-tax-core.js`, `js/year-end-tax.js` | 계산 로직 |
 
 ## 2026년 기준값
 
